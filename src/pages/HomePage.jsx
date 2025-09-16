@@ -8,7 +8,7 @@ import axios from "axios"
 function HomePage(){
   const [books, setBooks] = useState([])
   const fetchbooks = async ()=>{
-    const response= await axios.get("http://localhost:3000/books")
+    const response= await axios.get("http://localhost:3000/books/")
     setBooks(response.data.datas)
 
   }
@@ -20,13 +20,15 @@ function HomePage(){
   return (
     <>
       <Navbar />
-      <div>
-        {books.map(function(book){
+      <div className="flex flex-wrap">
+        {
+        books.map(function(book){
           return (
             <Card book={book} key={book.id}/>
           )
         })}
       </div>
+      
     </>
   )
 }

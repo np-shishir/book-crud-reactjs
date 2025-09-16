@@ -2,9 +2,13 @@ import axios from "axios"
 import Navbar from "../components/Navbar"
 import { useEffect, useState } from "react"
 import Card from "../components/Card"
-import { useParams } from "react-router-dom"
+import { Link, useNavigate, useParams } from "react-router-dom"
+import Button from "../components/Button"
+
+
 
 function SinglePage(){
+    const navigate = useNavigate()
     const {id} =useParams()  //to get the parameters of <Route path="single-page/:id">
     const [book, setBook] = useState([])
 
@@ -19,6 +23,19 @@ function SinglePage(){
     useEffect(()=>{
         fetchBook()
     }, [])
+
+    const deleteBook = async()=>{
+        const response = await axios.delete("http://localhost:3000/books/"+id)
+        // console.log("function trigger")
+        console.log(response)
+        if(response.status === 200 || response.status ===204){
+            navigate("/");
+            
+        }else{
+            alert("something went wrong");
+        }
+    }
+
     return (
         <>
             <Navbar />
@@ -32,6 +49,8 @@ function SinglePage(){
             <h1>{book.bookPrice}</h1>
             <h1>{book.bookAuthor}</h1>
             <h1>{book.bookGenre}</h1>
+            {/* <button onClick={deleteBook} className="bg-red-700 text-white px-4 py-1 mx-2 mt-5 cursor-pointer hover:bg-red-800">Delete</button> */}
+            <Button title="Delete" sth={deleteBook}/>
             
             {/* <Card book={book}/> */}
             
