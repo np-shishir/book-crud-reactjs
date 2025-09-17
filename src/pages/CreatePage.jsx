@@ -1,8 +1,16 @@
+//check CreatePageTry.jsx for the second method
+
+
 import { useState } from "react"
 import Navbar from "../components/Navbar"
 import axios from "axios"
+import { useNavigate } from "react-router-dom"
+
 
 function CreatePage(){
+  //useNavigate always inside a component
+  const navigate = useNavigate()
+  
 
     const [bookName, setBookName ] = useState("")
     const [bookPrice, setBookPrice ] = useState("")
@@ -21,8 +29,14 @@ function CreatePage(){
 
         try {
       const response = await axios.post("http://localhost:3000/books", data);
-      console.log("Book created:", response.data);
-      alert("Book created successfully!");
+      if(response.status ===200 || response.status ===204){
+        alert("book added")
+        navigate("/")
+        
+      }else{
+        alert("something went wrong")
+
+      }
 
       // Optionally reset form
       setBookName("");

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import Card from "../components/Card"
 import { Link, useNavigate, useParams } from "react-router-dom"
 import Button from "../components/Button"
+import EditPage from "./EditPage"
 
 
 
@@ -51,6 +52,7 @@ function SinglePage(){
             <h1>{book.bookGenre}</h1>
             {/* <button onClick={deleteBook} className="bg-red-700 text-white px-4 py-1 mx-2 mt-5 cursor-pointer hover:bg-red-800">Delete</button> */}
             <Button title="Delete" sth={deleteBook}/>
+            <Link to={`/edit-page/${book.id}`}><Button title="Edit" sth={EditPage}/></Link>
             
             {/* <Card book={book}/> */}
             
